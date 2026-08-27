@@ -532,6 +532,7 @@ async function loadUsers() {
   } catch (ex) {
     if (empty) {
       empty.hidden = false;
+      empty.classList.add("is-error");
       empty.textContent = ex.message || "회원 목록을 불러오지 못했습니다.";
     }
     if (statusEl) {
@@ -546,6 +547,7 @@ async function loadUsers() {
     return String(u.nickname || "").toLowerCase().includes(q);
   });
   if (empty) {
+    empty.classList.remove("is-error");
     empty.textContent = q ? "해당 닉네임의 회원이 없습니다." : "회원이 없습니다.";
     empty.hidden = rows.length > 0;
   }
@@ -838,9 +840,10 @@ async function loadComments() {
     commentsCache = [];
     if (empty) {
       empty.hidden = false;
+      empty.classList.add("is-error");
       empty.textContent = ex.message || "댓글을 불러오지 못했습니다.";
     } else if (body) {
-      body.innerHTML = `<tr><td colspan="5" class="empty">${ex.message || "댓글을 불러오지 못했습니다."}</td></tr>`;
+      body.innerHTML = `<tr><td colspan="5" class="empty is-error">${ex.message || "댓글을 불러오지 못했습니다."}</td></tr>`;
     }
     return;
   }
@@ -866,12 +869,14 @@ function renderComments() {
     const msg = status === "REPORTED" ? "신고된 댓글이 없습니다." : q ? "검색 결과가 없습니다." : "댓글이 없습니다.";
     if (empty) {
       empty.hidden = false;
+      empty.classList.remove("is-error");
       empty.textContent = msg;
     } else {
       body.innerHTML = `<tr><td colspan="5" class="empty">${msg}</td></tr>`;
     }
     return;
   }
+  if (empty) empty.classList.remove("is-error");
   if (empty) empty.hidden = true;
   list.forEach((c) => {
     const tr = document.createElement("tr");
@@ -895,7 +900,7 @@ async function loadStories() {
     storiesCache = page?.content || page || [];
   } catch (ex) {
     storiesCache = [];
-    body.innerHTML = `<tr><td colspan="5" class="empty">${ex.message || "스토리를 불러오지 못했습니다."}</td></tr>`;
+    body.innerHTML = `<tr><td colspan="5" class="empty is-error">${ex.message || "스토리를 불러오지 못했습니다."}</td></tr>`;
     return;
   }
   renderStories();
@@ -952,7 +957,7 @@ async function loadBanned() {
       body.appendChild(tr);
     });
   } catch (ex) {
-    body.innerHTML = `<tr><td colspan="3" class="empty">${ex.message || "금칙어를 불러오지 못했습니다."}</td></tr>`;
+    body.innerHTML = `<tr><td colspan="3" class="empty is-error">${ex.message || "금칙어를 불러오지 못했습니다."}</td></tr>`;
   }
 }
 
@@ -979,10 +984,12 @@ async function loadChatRoomReports() {
       )
       .join("");
     empty.hidden = rows.length > 0;
+    empty.classList.remove("is-error");
     empty.textContent = "채팅방 신고가 없습니다.";
   } catch (e) {
     body.innerHTML = "";
     empty.hidden = false;
+    empty.classList.add("is-error");
     empty.textContent = e.message || "불러오기 실패";
   }
 }
@@ -1007,10 +1014,12 @@ async function loadChatMessageReports() {
       )
       .join("");
     empty.hidden = rows.length > 0;
+    empty.classList.remove("is-error");
     empty.textContent = "채팅 메시지 신고가 없습니다.";
   } catch (e) {
     body.innerHTML = "";
     empty.hidden = false;
+    empty.classList.add("is-error");
     empty.textContent = e.message || "불러오기 실패";
   }
 }
@@ -1158,10 +1167,12 @@ async function loadMemberships() {
       })
       .join("");
     empty.hidden = rows.length > 0;
+    empty.classList.remove("is-error");
     empty.textContent = "신청 내역이 없습니다.";
   } catch (e) {
     body.innerHTML = "";
     empty.hidden = false;
+    empty.classList.add("is-error");
     empty.textContent = e.message || "불러오기 실패";
   }
 }
@@ -1195,10 +1206,12 @@ async function loadSettlements() {
       })
       .join("");
     empty.hidden = rows.length > 0;
+    empty.classList.remove("is-error");
     empty.textContent = "정산 요청이 없습니다.";
   } catch (e) {
     body.innerHTML = "";
     empty.hidden = false;
+    empty.classList.add("is-error");
     empty.textContent = e.message || "불러오기 실패";
   }
 }
@@ -1328,10 +1341,12 @@ async function loadLoginHistory() {
       )
       .join("");
     empty.hidden = rows.length > 0;
+    empty.classList.remove("is-error");
     empty.textContent = "이력이 없습니다.";
   } catch (e) {
     body.innerHTML = "";
     empty.hidden = false;
+    empty.classList.add("is-error");
     empty.textContent = e.message || "불러오기 실패";
   }
 }
@@ -1357,10 +1372,12 @@ async function loadActionHistory() {
       )
       .join("");
     empty.hidden = rows.length > 0;
+    empty.classList.remove("is-error");
     empty.textContent = "행동 내역이 없습니다.";
   } catch (e) {
     body.innerHTML = "";
     empty.hidden = false;
+    empty.classList.add("is-error");
     empty.textContent = e.message || "불러오기 실패";
   }
 }
@@ -1388,10 +1405,12 @@ async function loadNotifications() {
       )
       .join("");
     empty.hidden = rows.length > 0;
+    empty.classList.remove("is-error");
     empty.textContent = "발송 이력이 없습니다.";
   } catch (e) {
     body.innerHTML = "";
     empty.hidden = false;
+    empty.classList.add("is-error");
     empty.textContent = e.message || "불러오기 실패";
   }
 }
@@ -1847,7 +1866,7 @@ document.getElementById("form-banned")?.addEventListener("submit", async (e) => 
     if (empty) {
       empty.insertAdjacentHTML(
         "afterbegin",
-        `<tr><td colspan="3" class="empty">${ex.message || "추가에 실패했습니다."}</td></tr>`
+        `<tr><td colspan="3" class="empty is-error">${ex.message || "추가에 실패했습니다."}</td></tr>`
       );
     }
   }
@@ -1864,7 +1883,7 @@ document.getElementById("banned-body")?.addEventListener("click", async (e) => {
     if (empty) {
       empty.insertAdjacentHTML(
         "afterbegin",
-        `<tr><td colspan="3" class="empty">${ex.message || "삭제에 실패했습니다."}</td></tr>`
+        `<tr><td colspan="3" class="empty is-error">${ex.message || "삭제에 실패했습니다."}</td></tr>`
       );
     }
   }

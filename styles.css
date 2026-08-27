@@ -1006,6 +1006,10 @@ tbody tr:last-child td {
   text-align: center;
 }
 
+.empty.is-error {
+  color: var(--danger);
+}
+
 .cell-wrap {
   max-width: 280px;
   white-space: pre-wrap;
